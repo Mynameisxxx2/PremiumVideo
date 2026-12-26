@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Hub - Continue Watching</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: #111b2e;
+  border: 1px solid #263752;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  font-size: 21px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo {
+  background: #147dff;
+  padding: 10px;
+  border-radius: 9px;
+}
+
+.status {
+  margin-left: auto;
+  color: #42d99b;
+  font-size: 11px;
+}
+
+.preview {
+  height: 210px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#102c50,#174e88,#101b31);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.play {
+  font-size: 65px;
+  color: #55a5ff;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.description {
+  color: #aab8cc;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.timer {
+  margin: 25px 0;
+}
+
+#count {
+  color: #45a0ff;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.timer small {
+  display: block;
+  color: #8190a6;
+  margin-top: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #147dff;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover:not(:disabled) {
+  background: #0065dc;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #43536a;
+  cursor: not-allowed;
+}
+
+.notice {
+  color: #8190a6;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 17px;
+}
+
+.footer {
+  color: #52647b;
+  font-size: 11px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <span class="logo">▶</span>
+    VIDEO HUB
+    <span class="status">● ONLINE</span>
+  </div>
+
+  <div class="preview">
+    <div class="play">▶</div>
+  </div>
+
+  <h1>Your Video Is Ready!</h1>
+
+  <p class="description">
+    Please wait a moment and continue
+    to access your content.
+  </p>
+
+  <div class="timer">
+    <div id="count">03</div>
+    <small>SECONDS REMAINING</small>
+  </div>
+
+  <button id="continue" disabled>
+    PLEASE WAIT...
+  </button>
+
+  <p class="notice">
+    You may visit a sponsored partner page
+    before accessing content.
+  </p>
+
+  <div class="footer">
+    © 2026 VIDEO HUB. ALL RIGHTS RESERVED.
+  </div>
+
+</div>
+
+<script>
+
+// =============================
+// SETTINGS
+// =============================
+
+const AD_LINK = "https://t.co/oC0IpRfpsZ";
+
+const COUNTDOWN = 3;
+
+// =============================
+
+let seconds = COUNTDOWN;
+
+const count = document.getElementById("count");
+const button = document.getElementById("continue");
+
+const countdown = setInterval(() => {
+
+  seconds--;
+
+  count.textContent =
+    String(seconds).padStart(2, "0");
+
+  if (seconds <= 0) {
+
+    clearInterval(countdown);
+
+    count.textContent = "✓";
+
+    button.disabled = false;
+    button.textContent = "CONTINUE TO WATCH";
+
+  }
+
+}, 1000);
+
+button.addEventListener("click", () => {
+
+  if (button.disabled) return;
+
+  if (!AD_LINK.startsWith("https://")) {
+    alert("Please configure your SmartLink first.");
+    return;
+  }
+
+  window.location.href = AD_LINK;
+
+});
+
+</script>
+
+</body>
+</html>
